@@ -1,0 +1,344 @@
+/* ════════════════════════════════════════════════
+ * Portfolio 2026 — Illust Edition
+ * White minimalist baseline + lightbox + masonry grid
+ * ════════════════════════════════════════════════ */
+
+html { scroll-behavior: smooth; }
+body {
+  -webkit-font-smoothing: antialiased;
+  background-color: #FAFAFA;
+  color: #0F0F0F;
+}
+
+/* ─── Scrollbar (minimal) ─── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F0F0F0; }
+::-webkit-scrollbar-thumb { background: #0F0F0F; border-radius: 999px; border: 2px solid #F0F0F0; }
+
+/* ─── Reveal 애니메이션 ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ─── Hero 풀스크린 ─── */
+.hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* 스크롤 다운 인디케이터 */
+.scroll-indicator {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.85);
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.scroll-indicator::after {
+  content: '';
+  width: 1px;
+  height: 32px;
+  background: rgba(255,255,255,0.7);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(0.6); transform-origin: top; }
+  50%      { opacity: 1;   transform: scaleY(1);   transform-origin: top; }
+}
+
+/* ─── Nav 스크롤 시 ─── */
+header.is-scrolled {
+  background-color: rgba(250, 250, 250, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+/* ─── Featured Works (2단 큰 그리드) ─── */
+.feature-card {
+  display: block;
+  cursor: zoom-in;
+  background: #F0F0F0;
+  overflow: hidden;
+}
+.feature-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.feature-card:hover img {
+  transform: scale(1.02);
+}
+
+/* ─── Masonry 갤러리 (CSS columns 기반) ─── */
+.masonry {
+  column-gap: 1.5rem;
+}
+@media (min-width: 640px)  { .masonry { column-count: 2; } }
+@media (min-width: 1024px) { .masonry { column-count: 3; } }
+@media (min-width: 1440px) { .masonry { column-count: 3; } }
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  display: block;
+  position: relative;
+  cursor: zoom-in;
+  background: #F0F0F0;
+  overflow: hidden;
+}
+.masonry-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.masonry-item:hover img {
+  transform: scale(1.03);
+}
+
+/* 호버 시 캡션 오버레이 */
+.masonry-item .caption-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%);
+  color: #fff;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.masonry-item:hover .caption-overlay,
+.masonry-item:focus-visible .caption-overlay {
+  opacity: 1;
+}
+.masonry-item .caption-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.masonry-item .caption-meta {
+  font-size: 0.78rem;
+  opacity: 0.8;
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
+/* Minor 그리드 (NPC, 몬스터 등 하단) */
+.minor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+@media (min-width: 640px)  { .minor-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .minor-grid { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 1440px) { .minor-grid { grid-template-columns: repeat(6, 1fr); } }
+.minor-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #F0F0F0;
+  overflow: hidden;
+  cursor: zoom-in;
+  display: block;
+}
+.minor-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.minor-item:hover img { transform: scale(1.05); }
+.minor-item .minor-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.7rem;
+  color: #fff;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+  opacity: 0;
+  transition: opacity .25s ease;
+  line-height: 1.3;
+}
+.minor-item:hover .minor-caption { opacity: 1; }
+
+/* ─── Awards 미니 배지 ─── */
+.award-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid #0F0F0F;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+.award-chip strong {
+  font-weight: 700;
+}
+.award-chip .award-year {
+  font-size: 0.72rem;
+  color: #666;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ─── Lightbox (다크 오버레이) ─── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 4vh 4vw;
+  cursor: zoom-out;
+}
+.lightbox.is-open {
+  display: flex;
+  animation: lb-fade .25s ease;
+}
+@keyframes lb-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.lightbox-stage {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+}
+
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 40px 100px rgba(0,0,0,.5);
+  background: #0A0A0A;
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: translate(0, 0) scale(1);
+  transform-origin: center center;
+  transition: transform .25s ease;
+  will-change: transform;
+}
+.lightbox.is-zoomed .lightbox-img { cursor: grab; }
+.lightbox.is-panning .lightbox-img { cursor: grabbing; transition: none; }
+.lightbox.is-zoomed .lightbox-prev,
+.lightbox.is-zoomed .lightbox-next {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lightbox-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #E5E5E5;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  opacity: .45;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.lightbox-caption {
+  color: #E5E5E5;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 720px;
+  opacity: .9;
+}
+.lightbox-caption:empty { display: none; }
+
+.lightbox-counter {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #FFF;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  opacity: .65;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 600;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #FAFAFA;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s ease, transform .2s ease;
+  z-index: 2;
+}
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  background: rgba(255,255,255,0.18);
+  transform: scale(1.05);
+}
+.lightbox-close { top: 18px; right: 18px; }
+.lightbox-prev  { left: 18px;  top: 50%; transform: translateY(-50%); }
+.lightbox-next  { right: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox-prev:hover { transform: translateY(-50%) scale(1.05); }
+.lightbox-next:hover { transform: translateY(-50%) scale(1.05); }
+
+@media (max-width: 640px) {
+  .lightbox-prev,
+  .lightbox-next { width: 40px; height: 40px; font-size: 22px; }
+  .lightbox-close { width: 40px; height: 40px; font-size: 22px; }
+  .lightbox-img { max-height: 78vh; }
+}
+
+body.lightbox-open { overflow: hidden; }

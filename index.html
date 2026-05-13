@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전용진 · Character Artist · Game Illustrator</title>
+  <meta name="description" content="서브컬처 캐릭터 일러스트레이터 전용진의 2026 포트폴리오. 섬란카구라 · 소울워커 · 테르비스 등 게임 IP 캐릭터 원화 작업." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="전용진 Illust Portfolio 2026" />
+  <meta property="og:title" content="전용진 · Character Artist · Game Illustrator" />
+  <meta property="og:description" content="서브컬처 게임 캐릭터 일러스트 — 섬란카구라 · 소울워커 · 테르비스 · Original Designs." />
+  <meta property="og:image" content="https://totocos-bara.github.io/2026-portfolio-illust/assets/og-image.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="전용진 · Character Artist · Game Illustrator" />
+  <meta name="twitter:description" content="서브컬처 게임 캐릭터 일러스트 포트폴리오." />
+  <meta name="twitter:image" content="https://totocos-bara.github.io/2026-portfolio-illust/assets/og-image.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Inter', 'Pretendard', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            paper: '#FAFAFA',
+            ink:   '#0F0F0F',
+            muted: '#6B6B6B',
+            line:  '#E5E5E5',
+            accent:'#D63A4E',
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased">
+
+  <!-- ─────────── NAV (Works · Awards · Contact 만) ─────────── -->
+  <header class="fixed top-0 inset-x-0 z-50 transition-all">
+    <nav class="max-w-[1600px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display font-black tracking-tightest text-lg text-white mix-blend-difference">
+        JEON YONGJIN
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-white mix-blend-difference">
+        <li><a class="hover:opacity-60 transition-opacity" href="#works">Works</a></li>
+        <li><a class="hover:opacity-60 transition-opacity" href="#awards">Awards</a></li>
+        <li><a class="hover:opacity-60 transition-opacity" href="#contact">Contact</a></li>
+      </ul>
+      <button id="navToggle" class="md:hidden text-2xl text-white mix-blend-difference" aria-label="메뉴 열기">≡</button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-line bg-paper">
+      <ul class="px-6 py-6 space-y-4 text-base font-medium">
+        <li><a href="#works" class="block">Works</a></li>
+        <li><a href="#awards" class="block">Awards</a></li>
+        <li><a href="#contact" class="block">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ─────────── HERO 풀스크린 ─────────── -->
+  <section id="top" class="relative h-screen w-full overflow-hidden">
+    <img class="hero-art" src="assets/images/game/섬란카구라 폭유질주/071.jpg" alt="HERO" loading="eager" />
+    <div class="hero-overlay"></div>
+
+    <!-- 하단 중앙 미니 타이포 -->
+    <div class="absolute inset-x-0 bottom-10 md:bottom-14 flex flex-col items-center text-center px-6">
+      <p class="font-mono text-[10px] md:text-xs tracking-[0.45em] text-white/80 mb-3 md:mb-4">
+        JEON YONGJIN · PORTFOLIO 2026
+      </p>
+      <h1 class="font-display font-black tracking-tightest text-white text-2xl md:text-4xl leading-[1.1] mb-8 md:mb-12">
+        Character Artist <span class="text-white/60">·</span> Game Illustrator
+      </h1>
+      <a href="#works" class="scroll-indicator" aria-label="작품 보기">SCROLL</a>
+    </div>
+  </section>
+
+  <!-- ─────────── WORKS ─────────── -->
+  <section id="works" class="py-16 md:py-24">
+    <div class="max-w-[1600px] mx-auto px-6 md:px-10">
+
+      <!-- 섹션 헤더 (미니) -->
+      <header class="mb-10 md:mb-14 reveal">
+        <p class="font-mono text-[11px] tracking-[0.3em] text-muted mb-2">— SELECTED WORKS</p>
+        <h2 class="font-display font-black tracking-tightest text-3xl md:text-5xl">
+          Character Illustrations.
+        </h2>
+      </header>
+
+      <!-- Featured (1~2장 큼지막하게) -->
+      <div id="featured-host" class="grid md:grid-cols-2 gap-6 md:gap-8 mb-16 md:mb-24">
+        <!-- JS에서 채움 -->
+      </div>
+
+      <!-- 메인 Masonry 갤러리 -->
+      <div id="masonry-host" class="masonry">
+        <!-- JS에서 채움 -->
+      </div>
+
+      <!-- 부가 작업 (NPC, 몬스터, 인게임 리소스) -->
+      <div class="mt-24 md:mt-32 reveal">
+        <header class="mb-6 md:mb-8 flex items-baseline justify-between flex-wrap gap-2">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.3em] text-muted mb-2">— ADDITIONAL WORKS</p>
+            <h3 class="font-display font-black tracking-tightest text-xl md:text-2xl">
+              Side &amp; Supporting Roles.
+            </h3>
+          </div>
+          <p class="text-xs text-muted max-w-md">
+            NPC · 몬스터 · 인게임 캐릭터 리소스 등 메인 일러스트 외 작업
+          </p>
+        </header>
+        <div id="minor-host" class="minor-grid">
+          <!-- JS에서 채움 -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── AWARDS (미니 배지) ─────────── -->
+  <section id="awards" class="py-16 md:py-24 border-t border-line">
+    <div class="max-w-[1600px] mx-auto px-6 md:px-10">
+      <header class="mb-8 md:mb-10 reveal">
+        <p class="font-mono text-[11px] tracking-[0.3em] text-muted mb-2">— AWARDS</p>
+        <h2 class="font-display font-black tracking-tightest text-2xl md:text-3xl">
+          Recognition.
+        </h2>
+      </header>
+
+      <div class="flex flex-wrap gap-3 reveal">
+        <span class="award-chip">
+          <strong>프린세스커넥트 Re:Dive 제2회 랜드솔 아티스트 공모전 · 최우수상</strong>
+          <span class="award-year">2020.01 · 카카오게임즈 × Cygames</span>
+        </span>
+        <span class="award-chip">
+          <strong>한국저작권위원회 저작권 공모전 · 카툰 부문 최우수상</strong>
+          <span class="award-year">2010.11</span>
+        </span>
+        <span class="award-chip">
+          <strong>브러쉬 온 · 캐릭터 컨셉아트·원화 전문 학원 이수</strong>
+          <span class="award-year">2015.08–11</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── CONTACT (미니멀) ─────────── -->
+  <section id="contact" class="py-16 md:py-28 border-t border-line">
+    <div class="max-w-[1600px] mx-auto px-6 md:px-10">
+      <header class="mb-10 md:mb-14 reveal">
+        <p class="font-mono text-[11px] tracking-[0.3em] text-muted mb-2">— CONTACT</p>
+        <h2 class="font-display font-black tracking-tightest text-3xl md:text-5xl">
+          Let&rsquo;s draw the next one.
+        </h2>
+      </header>
+
+      <div class="grid md:grid-cols-12 gap-8 md:gap-12 reveal">
+        <!-- 짧은 자기소개 -->
+        <div class="md:col-span-7 text-base md:text-lg leading-relaxed">
+          <p>
+            <strong class="font-bold">전용진</strong> — 서브컬처 게임 캐릭터 일러스트레이터.
+            <span class="text-muted">섬란카구라 · 소울워커 · 메이플스토리 · 테르비스 등에서 캐릭터 원화 작업.</span>
+          </p>
+          <p class="mt-4 text-sm text-muted font-mono">
+            Tools: Photoshop · Procreate · Clip Studio Paint
+          </p>
+        </div>
+
+        <!-- 링크 -->
+        <div class="md:col-span-5 space-y-3 text-base">
+          <a href="mailto:totocos@naver.com" class="flex items-baseline gap-3 hover:text-accent transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.3em] text-muted w-20 shrink-0">EMAIL</span>
+            <span class="font-medium break-all">totocos@naver.com</span>
+          </a>
+          <a href="https://www.artstation.com/baraart" target="_blank" rel="noopener noreferrer" class="flex items-baseline gap-3 hover:text-accent transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.3em] text-muted w-20 shrink-0">ARTSTATION</span>
+            <span class="font-medium">@baraart <span aria-hidden="true">↗</span></span>
+          </a>
+          <a href="https://www.pixiv.net/users/17821593" target="_blank" rel="noopener noreferrer" class="flex items-baseline gap-3 hover:text-accent transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.3em] text-muted w-20 shrink-0">PIXIV</span>
+            <span class="font-medium">id 17821593 <span aria-hidden="true">↗</span></span>
+          </a>
+          <a href="https://www.instagram.com/totocos" target="_blank" rel="noopener noreferrer" class="flex items-baseline gap-3 hover:text-accent transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.3em] text-muted w-20 shrink-0">INSTAGRAM</span>
+            <span class="font-medium">@totocos <span aria-hidden="true">↗</span></span>
+          </a>
+          <a href="https://www.youtube.com/BARAch" target="_blank" rel="noopener noreferrer" class="flex items-baseline gap-3 hover:text-accent transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.3em] text-muted w-20 shrink-0">YOUTUBE</span>
+            <span class="font-medium">@BARAch <span aria-hidden="true">↗</span></span>
+          </a>
+          <a href="전용진_이력서.pdf" target="_blank" rel="noopener" class="flex items-baseline gap-3 hover:text-accent transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.3em] text-muted w-20 shrink-0">RESUME</span>
+            <span class="font-medium">전용진_이력서.pdf <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── FOOTER ─────────── -->
+  <footer class="py-8 border-t border-line">
+    <div class="max-w-[1600px] mx-auto px-6 md:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-2 text-xs text-muted font-mono">
+      <p>© 2026 JEON YONGJIN.</p>
+      <p>CHARACTER ARTIST · GAME ILLUSTRATOR</p>
+    </div>
+  </footer>
+
+  <!-- ─────────── LIGHTBOX ─────────── -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="이미지 원본 보기">
+    <button type="button" class="lightbox-close" aria-label="닫기">×</button>
+    <button type="button" class="lightbox-prev" aria-label="이전 이미지">‹</button>
+    <button type="button" class="lightbox-next" aria-label="다음 이미지">›</button>
+    <figure class="lightbox-stage">
+      <img class="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <p class="lightbox-counter"></p>
+    <p class="lightbox-hint">CLICK · WHEEL · DRAG · ESC</p>
+  </div>
+
+  <script src="assets/js/works.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
